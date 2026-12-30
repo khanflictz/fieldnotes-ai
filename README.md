@@ -1,4 +1,4 @@
-# Fieldnotes AI
+# Fieldnotes
 
 **A private, searchable catalog of your own photos and videos. Every AI model runs on your Mac.**
 
