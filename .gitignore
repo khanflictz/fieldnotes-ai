@@ -1,0 +1,46 @@
+# Built or downloaded
+/build/
+/assets/
+/.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+htmlcov/
+
+# AI model weights
+*.gguf
+*.bin
+*.npz
+*.jit
+*.onnx
+*.safetensors
+
+# Catalogs, keys and logs. These hold personal data and must never be committed.
+*.sqlite
+*.sqlite-*
+*.jsonl
+*.log
+api-token
+.env
+.env.*
+*.pem
+*.p12
+*.key
+config/places.csv
+
+# Footage and sound
+*.mov
+*.mp4
+*.m4v
+*.heic
+*.jpg
+*.jpeg
+*.wav
+*.mp3
+*.m4a
+*.aiff
+
+.DS_Store
+.vscode/
+.idea/
