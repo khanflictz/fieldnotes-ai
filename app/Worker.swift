@@ -14,7 +14,19 @@ struct Fail: LocalizedError {
 }
 func r3(_ x: Double) -> Double { x.isFinite ? (x * 1000).rounded() / 1000 : 0 }
 
+/// Reading requests, video and Vision all block their thread. Swift's own pool has one thread per core and never adds more, so on a
+/// Mac with few cores blocked requests could fill it and wait forever for work that needed a thread too. These threads can grow.
+final class Threads: TaskExecutor {
+    let queue = DispatchQueue(label: "fieldnotes.requests", attributes: .concurrent)
+    func enqueue(_ job: consuming ExecutorJob) {
+        let j = UnownedJob(job)
+        let me = asUnownedTaskExecutor()
+        queue.async { j.runSynchronously(on: me) }
+    }
+}
+
 enum Worker {
+    static let threads = Threads()
     static let outLock = NSLock()
     static func send(_ j: JSON) {
         guard var d = try? JSONSerialization.data(withJSONObject: j) else { return }
@@ -24,7 +36,9 @@ enum Worker {
         outLock.unlock()
     }
 
-    static func main() async {
+    static func main() async { await withTaskExecutorPreference(threads) { await serve() } }
+
+    static func serve() async {
         await withTaskGroup(of: Void.self) { group in
             while let line = readLine() {  // the engine limits how many requests are open at once
                 guard let q = (try? JSONSerialization.jsonObject(with: Data(line.utf8))) as? JSON, let n = q["n"] as? Int else { continue }

@@ -430,7 +430,7 @@ def handle(m):
         return dict(
             protocolVersion=p.get("protocolVersion", "2025-06-18"),
             capabilities=dict(tools={}),
-            serverInfo=dict(name="fieldnotes", version="1.3.0"),
+            serverInfo=dict(name="fieldnotes", version="1.3.1"),
             instructions=INFO,
         )
     if k == "ping":

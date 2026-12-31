@@ -2,6 +2,11 @@
 
 Based on [Keep a Changelog](https://keepachangelog.com). Versions follow [Semantic Versioning](https://semver.org).
 
+## 1.3.1 - 2026-12-31
+
+### Fixed
+- The media helper could stop answering on Macs with few cores (seen on a 3-core virtual Mac): blocked requests filled Swift's thread pool while Vision was waiting for a thread. Requests now run on threads of their own.
+
 ## 1.3.0 - 2026-12-30
 
 First public source release. Versions 1.0 to 1.2 were private.
