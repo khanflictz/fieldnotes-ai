@@ -46,7 +46,7 @@ local function main()
   end
   local spaces = {}
   for i, it in ipairs(items) do local c = it:GetMediaPoolItem(); local s = c and c:GetClipProperty("Input Color Space") or "offline"; spaces[#spaces + 1] = s; note("shot", i, it:GetName(), s, it:GetStart() - start, it:GetEnd() - start) end
-  -- iPhone HDR needs room above white, plain clips do not. Measured on a grey chart, see docs/RESOLVE.md.
+  -- iPhone HDR needs room above white, plain clips do not. Measured on a grey chart.
   local hdr = 0; for _, x in ipairs(spaces) do if x:match("HLG") or x:match("ST2084") or x:match("PQ") then hdr = hdr + 1 end end
   local room = hdr > 0 and "HDR 1000" or "SDR 100"; if not job.into and not p:SetSetting("timelineWorkingLuminanceMode", room) then note("warning", "Working luminance could not be set to " .. room) end
   note("hdr shots", hdr); local f = io.open(ROOT .. "spaces.txt", "w"); f:write(table.concat(spaces, "\n"), "\n"); f:close()

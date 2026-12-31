@@ -47,29 +47,80 @@ Swift 5 (SwiftUI, PhotoKit, Vision, SoundAnalysis, Accelerate) · Python 3.12 wi
 
 ## Install
 
-You need an Apple silicon Mac with macOS 15 or newer, Xcode command line tools, and about 7 GB of disk for the models. It was developed on an M3 Pro with 18 GB of memory.
+### What you need
+
+| | |
+|---|---|
+| **Mac** | Apple silicon (M1 or newer), macOS 15 or newer. Windows and Intel Macs do not work. |
+| **Memory** | Developed on an M3 Pro with 18 GB. Other sizes are untested. |
+| **Free disk space** | About 7 GB for the models, plus room for your catalog. |
+
+**Using an AI helper?** Ask it to read [AGENTS.md](AGENTS.md) first. It lists the setup, the commands and the rules in one short page.
+
+### Steps
+
+Run these in order, in the same Terminal window.
+
+**1. Apple's command line tools.** Skip this if you have them.
+
+```bash
+xcode-select --install
+```
+
+**2. Homebrew.** Follow [brew.sh](https://brew.sh), including the "Next steps" it prints at the end. Then:
 
 ```bash
 brew install python@3.12 ffmpeg exiftool llama.cpp whisper.cpp
 ```
 
+**3. Get the code.**
+
+```bash
+git clone https://github.com/khanflictz/fieldnotes-ai.git && cd fieldnotes-ai
+```
+
+**4. Set up Python.** Homebrew's Python has no NumPy, so the scripts need a virtual environment.
+
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
+
+**5. Download the AI models.** This is the big one, about 7 GB. To only try the demo below, leave out `--models`; then it is about 17 MB.
 
 ```bash
 python scripts/fetch_assets.py --models
 ```
 
+**6. Build and install the app.**
+
 ```bash
 ./build.sh && ./install.sh
 ```
 
-`fetch_assets.py` checks every download against a SHA-256 written in the script. The app is signed for your own Mac only; it is not notarized by Apple.
+**7. Open it.** It is in the Applications folder inside your home folder.
+
+```bash
+open ~/Applications/"Fieldnotes AI.app"
+```
+
+Every download is checked against a SHA-256 in the script. The app is signed for your own Mac only; it is not notarized by Apple.
+
+### If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `numpy is missing`, or `python: command not found` | You are in a new Terminal window. Go to the project folder and run `source .venv/bin/activate`. |
+| `assets/... is missing` | Run step 5 again, then step 6. |
+| `Run ./build.sh first.` | Run step 6 again. |
+| `... is not empty. Choose a new folder.` | Give the demo another folder name. |
+
+**Update:** run `git pull`, then steps 4 to 6 again.
+
+**Remove:** delete the app and `~/Library/Application Support/FieldnotesAI` (catalog, models and settings). Your photos and videos stay where they are.
 
 ### Try it without your own footage
 
-This needs no AI models:
+This needs no AI models, only steps 1 to 6:
 
 ```bash
 python scripts/demo_catalog.py /tmp/fieldnotes-demo
@@ -104,7 +155,7 @@ for t in catalog finish guard music speech; do python -m unittest tests/test_$t.
 
 The 78 tests make their own pictures, sounds and clips. The music tests need the built app: set `FIELDNOTES_WORKER` to `build/Fieldnotes AI.app/Contents/MacOS/Fieldnotes`. Measured line coverage is 66%, and that number leaves out the web service, which the tests run as a separate process.
 
-CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, media, databases and personal paths. Actions are pinned to commits. CodeQL and the macOS build run once the repository is public.
+CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, media, databases and personal paths. Actions are pinned to commits. CodeQL scans the Python code, and a macOS job builds the app and runs every test.
 
 Speed without models, on made-up data: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 

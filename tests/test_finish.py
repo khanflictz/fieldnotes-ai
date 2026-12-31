@@ -1,4 +1,4 @@
-"""The finishing tool's decisions, with made-up pictures. Resolve itself is checked by hand, see docs/RESOLVE.md."""
+"""The finishing tool's decisions, with made-up pictures. Resolve itself is checked by hand."""
 
 import json
 import sys
